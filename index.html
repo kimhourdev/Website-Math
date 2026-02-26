@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ENCRYPTION AND DECRYPTION DEMO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <img src="https://bongsrey.sgp1.digitaloceanspaces.com/library/973/images/5ef44c119ed83.png" alt="Logo">
+      <h1>ENCRYPTION AND DECRYPTION DEMO</h1>
+      <p><strong>submitted to</strong><br>Mr. LIM Seyha<br>Mathematic Lecturer, Royal University of Phnom Penh</p>
+      <p>April 22, 2025</p>
+      <p>by Mr. UNG Sereysopea<br>ID: 000064199</p>
+      <p>This demonstration presents applications of number theory, including classical encryption-decryption methods and the RSA algorithm.</p>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="content-sidebar">
+      <div class="postit-note">
+        <h4>Content</h4>
+        <ul>
+          <li><a href="#caesar">I. Classical Cryptography</a>
+            <ul>
+              <li><a href="#caesar">1.1 Caesar Cipher</a></li>
+              <li><a href="#general-shift">1.2 General Shift Cipher</a></li>
+              <li><a href="#affine">1.3 Affine Cipher</a></li>
+              <li><a href="#transposition">1.4 Transposition Cipher</a></li>
+              <li><a href="#rsa-encrypt">2.2 RSA Encryption (Toy Demo)</a></li>
+            </ul>
+          </li>
+          <li><a href="#rsa">2. RSA Cryptography</a></li>
+          <li><a href="#misc">3. Miscellaneous</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- I. Classical Cryptography -->
+      <section class="section" id="caesar">
+        <h2>I. Classical Cryptography</h2>
+
+        <!-- Caesar Cipher -->
+        <h3>I.I Caesar Cipher</h3>
+        <blockquote class="quote">
+          <strong style="color: black">"One of the earliest and most well-known forms of cryptography was developed by Emperor Julius Caesar. During times of war, he needed a way to send secret messages to his generals. His solution was simple but effective: shift each letter in the alphabet by three positions. For example, the letter A becomes D, B becomes E, and so on. This technique came to be known as the Caesar Cipher."</strong>
+        <div class="image-container">
+          <img src="https://sereysopea-ung.github.io/ite-year-2-cipher/img/caesar-cipher-wheel.webp" 
+               alt="Caesar Cipher Wheel" class="caesar-wheel">
+          <p>Image: Caesar Cipher Wheel Source: <a href="https://caesarcipher.net" target="_blank">caesarcipher.net</a></p>
+        </div>
+
+        <!-- Caesar Calculation -->
+        <div class="caesar-calculation">
+          <p><strong>Emperor Julius Caesar made his messages secret by shifting each letter three positions forward in the alphabet. The algorithm to encrypt a message works like this:</strong></p>
+
+            <ol class="calculation-steps">
+              <li>
+                <strong>1. Assign numbers to each letter:</strong><br>
+                              A → 00, B → 01, C → 02, D → 03, E → 04, F → 05, G → 06, H → 07, I → 08, J → 09,<br>
+                              K → 10, L → 11, M → 12, N → 13, O → 14, P → 15, Q → 16, R → 17, S → 18, T → 19,<br>
+                              U → 20, V → 21, W → 22, X → 23, Y → 24, Z → 25
+              </li>
+              <li>
+                  <strong>2. Convert the plaintext into numbers:</strong><br>
+                      For example, if the plaintext is <strong>UNGSEREYSOPEA</strong>, we convert each letter to its corresponding number:<br>
+                  <code class="step-code">UNGSEREYSOPEA → 20 13 06 18 04 17 04 24 18 14 15 04 00</code>
+              </li>
+
+              <li>
+                  <strong>3. Encrypt the numbers by adding 3 to each:</strong><br>
+                  <code class="step-code">20 13 06 18 04 17 04 24 18 14 15 04 00</code> →<br>
+                    (20+3) (13+3) (06+3) (18+3) (04+3) (17+3) (04+3) (24+3) (18+3) (14+3) (15+3) (04+3) (00+3) →<br>
+                    <code class="step-code highlight">23 16 09 21 07 20 07 27 21 17 18 07 03</code>
+              </li>
+
+              <li>
+                  <strong>4. Take the result modulo 26 (to stay within the alphabet range 0–25):</strong><br>
+                  <code class="step-code">23 16 09 21 07 20 07 27 21 17 18 07 03</code> →<br>
+                      23(mod 26) = 23, 16(mod 26) = 16, ..., <strong style="color: #e74c3c;">27(mod 26) = 01</strong>, ...<br>
+                  <code class="step-code highlight">23 16 09 21 07 20 07 01 21 17 18 07 03</code>
+              </li>
+
+              <li>
+                  <strong>5. Convert the numbers back to letters:</strong><br>
+                  <code class="step-code">23 16 09 21 07 20 07 01 21 17 18 07 03</code> →<br>
+                    X Q J V H U H B V R S H D<br>
+                  <p style="margin-top: 15px; font-size: 1.2em;">
+                      <strong>So, the ciphertext of the message UNGSEREYSOPEA using Caesar cipher with shift k = 3 is:</strong><br>
+                      <strong style="color: #e86d6d; font-size: 1.3em; letter-spacing: 1px;">
+                        XQJVHUHBVRSHD
+                      </strong>
+                  </p>
+              </li>
+            </ol>
+                <strong style="color:rgb(9, 32, 243)">
+                      <strong style="color: black">Ek=3 (UNGSEREYSOPEA) =</strong> XQJVHUHBVRSHD
+                  </strong>
+            <p style="margin-top: 25px; font-style: italic;">
+               To decrypt the message, we simply reverse the process by subtracting 3 from each number and taking modulo 26 again.
+            </p>
+        </div>
+
+
+        <!-- Caesar Demo -->
+        <div class="demo-card">
+          <div class="demo-title"><h4>Caesar Cipher Demo</h4></div>
+          <div class="form-group">
+            <label>Enter your text:</label>
+            <input type="text" id="caesarTxt" class="input-field" placeholder="Ex: UNGSEREYSOPEA" value="UNGSEREYSOPEA">
+          </div>
+          <div class="button-row">
+            <button class="encrypt" onclick="caesarEncrypt()">Encrypt</button>
+            <button class="decrypt" onclick="caesarDecrypt()">Decrypt</button>
+          </div>
+          <div class="result-box">Result: <span id="caesarRes">No Result</span></div>
+        </div>
+      </section>
+
+      <!-- I.II General Shift Cipher -->
+      <section class="section" id="general-shift">
+        <h3>I.II General Shift Cipher</h3>
+        <blockquote class="quote">
+            <strong style="color:black">"The General Shift Cipher is a more advanced version of the Caesar Cipher. Instead of a fixed shift of three positions, it allows for any integer value as the shift. This means that you can choose any number to shift the letters in the alphabet, making it more versatile and secure."</strong>
+          "The General Shift Cipher is a more advanced version of the Caesar Cipher..."
+        </blockquote>
+        <div class="demo-card">
+          <div class="demo-title"><h4>General Shift Cipher Demo</h4></div>
+          <div class="form-group">
+            <label>Enter your text:</label>
+            <input type="text" id="gshiftTxt" class="input-field" placeholder="Ex: SURRENDER NOW" value="SURRENDER NOW">
+          </div>
+          <div class="form-group">
+            <label>Enter the key (shift value):</label>
+            <input type="number" id="gshiftKey" class="input-field" placeholder="NUM" value="3">
+          </div>
+          <div class="button-row center-single">
+            <button class="encrypt" onclick="generalShift()">Encrypt</button>
+          </div>
+          <div class="result-box">Result: <span id="gshiftRes">No Result</span></div>
+        </div>
+      </section>
+
+      <!-- I.III Affine Cipher -->
+      <section class="section" id="affine">
+        <h3>I.III Affine Cipher</h3>
+        <blockquote class="quote">
+            <strong style="color:black">"The Affine Cipher is a more complex encryption method that combines both a shift and a multiplication operation. It uses two keys: one for the shift and another for the multiplication. The formula for encryption is E(x) = (ax + b) mod 26, where 'a' and 'b' are the keys, and 'x' is the numerical representation of the letter."</strong>
+        </blockquote>
+        <div class="demo-card">
+          <div class="demo-title"><h4>Affine Cipher Demo</h4></div>
+          <div class="form-group">
+            <label>Text:</label>
+            <input type="text" id="affineTxt" class="input-field" value="UNGSEREYSOPEA">
+          </div>
+          <div class="form-group">
+            <label>Key a:</label>
+            <input type="number" id="affA" class="input-field" value="5" min="1" max="25">
+          </div>
+          <div class="form-group">
+            <label>Key b:</label>
+            <input type="number" id="affB" class="input-field" value="8" min="0" max="25">
+          </div>
+          <div class="button-row">
+            <button class="encrypt" onclick="affineEncrypt()">Encrypt</button>
+            <button class="decrypt" onclick="affineDecrypt()">Decrypt</button>
+            <button class="brute" onclick="alert('Brute force: try a from 1 to 25 (coprime with 26), b from 0 to 25')">Brute Force Attack</button>
+          </div>
+          <div class="result-box">Result: <span id="affineRes">No Result</span></div>
+        </div>
+      </section>
+
+      <!-- I.IV Transposition Cipher -->
+      <section class="section" id="transposition">
+        <h3>I.IV Transposition Cipher</h3>
+        <blockquote class="quote">
+            <strong style="color: black">In the fascinating world of cryptography, transposition ciphers stand out as one of the oldest and simplest forms of encryption. Rather than changing the actual letters or symbols (as substitution ciphers do), transposition ciphers rearrange the positions of the characters according to a specific system, creating a ciphertext that hides the original message.
+
+            </strong>
+        </blockquote>
+
+        <div class="video-container">
+            <h4>Transposition Cipher Demo Video</h4>
+                <iframe 
+                    src="https://www.youtube.com/embed/bcyUJK1BvHw" 
+                    title="Transposition Cipher Grid Example" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+        </div>
+        <blockquote class="quote">
+                    <strong style="color: black">Transposition Cipher Demo</strong>
+        </blockquote>
+
+
+
+
+
+
+        <div class="demo-card">
+          <div class="demo-title"><h4>Transposition Cipher Demo</h4></div>
+          <div class="form-group">
+            <label>Text:</label>
+            <input type="text" id="transTxt" class="input-field" value="TRANSPOSITION">
+          </div>
+          <div class="form-group">
+            <label>Key (optional):</label>
+            <input type="text" id="transKey" class="input-field" value="43152">
+          </div>
+          <div class="button-row">
+            <button class="encrypt" onclick="transReverse()">Encrypt</button>
+            <button class="decrypt" onclick="transReverse()">Decrypt</button>
+          </div>
+          <div class="result-box">Result: <span id="transRes">No Result</span></div>
+        </div>
+      </section>
+
+      <!-- II. RSA Cryptography -->
+      <section class="section" id="rsa">
+        <h2>II. .RSA Cryptography</h2>
+         
+        <div class="rsa-heading">
+            <h3>II.I .RSA Cryptography</h3>
+        </div>
+
+        <blockquote class="quote">
+            <strong style="color: black">"RSA (Rivest-Shamir-Adleman) is a widely used asymmetric encryption algorithm that relies on the mathematical properties of prime numbers. It was invented in 1977 by Ron Rivest, Adi Shamir, and Leonard Adleman. RSA is based on the difficulty of factoring large composite numbers into their prime factors."</strong>
+        </blockquote>
+
+        <!-- RSA Key Generation -->
+        <div class="demo-card">
+          <div class="demo-title"><h4>II.I.I .RSA Key Generation Demo</h4></div>
+          <div class="form-group">
+            <label>Prime p:</label>
+            <input type="number" id="rsaP" class="input-field" value="61">
+          </div>
+          <div class="form-group">
+            <label>Prime q:</label>
+            <input type="number" id="rsaQ" class="input-field" value="53">
+          </div>
+          <div class="button-row">
+            <button class="encrypt" onclick="rsaGenerate()">Generate Key</button>
+          </div>
+          <div class="result-box">Result: <span id="rsaKeyRes">No Result</span></div>
+        </div>
+
+        <!-- RSA Encryption -->
+        <div class="demo-card" id="rsa-encrypt">
+          <div class="demo-title"><h4>II.I.II .RSA Encryption Demo</h4></div>
+          <div class="form-group">
+            <label>Text:</label>
+            <input type="text" id="rsaEncTxt" class="input-field" value="HELLO">
+          </div>
+          <div class="form-group">
+            <label>Public key e:</label>
+            <input type="number" id="rsaE" class="input-field" value="7">
+          </div>
+          <div class="form-group">
+            <label>Modulus n:</label>
+            <input type="number" id="rsaN" class="input-field" value="3233">
+          </div>
+          <div class="button-row">
+            <button class="encrypt" onclick="rsaToyEncrypt()">Encrypt</button>
+          </div>
+          <div class="result-box">Result: <span id="rsaEncRes">No Result</span></div>
+        </div>
+
+        <!-- RSA Decryption -->
+        <div class="demo-card" id="rsa-decrypt">
+          <div class="demo-title"><h4>II.I.III .RSA Decryption Demo</h4></div>
+          <div class="form-group">
+            <label>Ciphertext (space-separated numbers):</label>
+            <input type="text" id="rsaDecTxt" class="input-field" value="">
+          </div>
+          <div class="form-group">
+            <label>Private key d:</label>
+            <input type="number" id="rsaD" class="input-field" value="1783">
+          </div>
+          <div class="form-group">
+            <label>Modulus n:</label>
+            <input type="number" id="rsaDecN" class="input-field" value="3233">
+          </div>
+          <div class="button-row">
+            <button class="decrypt" onclick="rsaToyDecrypt()">Decrypt</button>
+          </div>
+          <div class="result-box">Result: <span id="rsaDecRes">No Result</span></div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
